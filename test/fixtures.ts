@@ -252,3 +252,28 @@ export const CANVAS_WITH_SPECIFIC_RESOURCE = {
   ]
 }
 
+
+// Minimal manifest with a summary (v3)
+export const MANIFEST_V3_WITH_SUMMARY = {
+  '@context': 'http://iiif.io/api/presentation/3/context.json',
+  'id': 'https://example.org/iiif/manifest/test-summary.json',
+  'type': 'Manifest',
+  'label': {
+    'en': ['Manifest with summary']
+  },
+  'summary': {
+    'en': ['This is a test summary'],
+    'no': ['Dette er en testsummedling']
+  },
+  'items': []
+}
+
+// Minimal v2 manifest with a description (upgrades to summary in v3)
+export const MANIFEST_V2_WITH_DESCRIPTION = {
+  '@context': 'http://iiif.io/api/presentation/2/context.json',
+  '@id': 'https://example.org/iiif/manifest/test-description.json',
+  '@type': 'sc:Manifest',
+  'label': 'Manifest with description',
+  'description': 'This is a v2 description',
+  'sequences': []
+}

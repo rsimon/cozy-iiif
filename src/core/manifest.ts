@@ -2,7 +2,7 @@ import type { Canvas, Manifest, Range } from '@iiif/presentation-3';
 import { Traverse } from '@iiif/parser';
 import { convertPresentation2 } from '@iiif/parser/presentation-2';
 import { parseCanvas } from './canvas';
-import { getLabel, getMetadata } from './resource';
+import { getLabel, getMetadata, getSummary } from './resource';
 import type { 
   CozyCanvas, 
   CozyManifest, 
@@ -72,6 +72,7 @@ export const parseManifestResource = (resource: any, majorVersion: number): Cozy
     canvases,
     structure: ranges,
     getLabel: getLabel(v3),
+    getSummary: getSummary(v3),
     getMetadata: getMetadata(v3),
     getTableOfContents: getTableOfContents(ranges)
   }

@@ -18,6 +18,8 @@ import {
   MANIFEST_V2_MULTI_IMAGE_CANVAS,
   MANIFEST_V3_LEVEL_0,
   MANIFEST_V3_CROPPED_IMAGES,
+  MANIFEST_V3_WITH_SUMMARY,
+  MANIFEST_V2_WITH_DESCRIPTION,
   MANIFEST_V4,
 
   // Image info.json
@@ -91,6 +93,24 @@ describe('Cozy', () => {
     expect(image.getImageURL({ size: 'full' })).toBe(
       'https://example.org/iiif/image/full/max/0/default.jpg')
   })
+
+  it('should return the summary of a v3 manifest', () => {
+    const result = Cozy.parse(MANIFEST_V3_WITH_SUMMARY);
+    expect(result.type).toBe('manifest');
+
+    const manifest = (result as any).resource as CozyManifest;
+    expect(manifest.getSummary()).toBe('This is a test summary');
+    expect(manifest.getSummary('no')).toBe('Dette er en testsummedling');
+    expect(manifest.getSummary('fr')).toBe('This is a test summary');
+  });
+
+  it('should return the description of a v2 manifest as summary', () => {
+    const result = Cozy.parse(MANIFEST_V2_WITH_DESCRIPTION);
+    expect(result.type).toBe('manifest');
+
+    const manifest = (result as any).resource as CozyManifest;
+    expect(manifest.getSummary()).toBe('This is a v2 description');
+  });
 
    it('should parse a v3 manifest correctly (incl. cropped images)', () => {
     const result = Cozy.parse(MANIFEST_V3_CROPPED_IMAGES);
